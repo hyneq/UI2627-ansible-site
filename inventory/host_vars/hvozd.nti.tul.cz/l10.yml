@@ -1,0 +1,5 @@
+# overrides app_port in role's defaults/main.yml
+app_port: 8081
+
+# overrides app_port in role's defaults/main.yml
+app_directory: /opt/l10_app

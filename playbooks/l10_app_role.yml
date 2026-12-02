@@ -1,0 +1,11 @@
+- name: Use the 'app' role to install the app
+  hosts: hvozd.nti.tul.cz
+  become: true
+  roles:
+    - app
+
+# Role in directory roles/app does the following:
+# - defines default variables in role's defaults/main.yml
+# - defines fixed vars in role's vars/main.yml (note: due to lazy evaluation, a fixed expression that evaluates to changing variable goes still here)
+# - runs tasks in role's tasks/main.yml
+# - if necessary, uses handlers in role's handlers/main.yml

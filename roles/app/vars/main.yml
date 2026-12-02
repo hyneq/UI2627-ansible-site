@@ -1,0 +1,12 @@
+# the app name used in the service file
+app_description: Demo app for Lecture 9
+
+# the filename for the app's code
+app_file: "{{ app_directory }}/app.js"
+
+# for demonstration of symlink creation, the service file is stored in app_directory and linked to /etc/systemd/system,
+# normally service file is templated out directly to /etc/systemd/system
+app_service_file: "{{ app_directory }}/{{ app_service_name }}"
+
+# filename must match that of the link target (in app_directory), because systemd expects that for proper working
+app_service_link: "/etc/systemd/system/{{ app_service_name }}"

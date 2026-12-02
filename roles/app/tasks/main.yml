@@ -1,0 +1,56 @@
+- name: Install nodejs package
+  ansible.builtin.package:
+    name: nodejs
+    state: present
+
+- name: Create directory for the demo app
+  ansible.builtin.file:
+    name: "{{ app_directory }}"
+    state: directory
+    # owner and mode should always be specified
+    owner: root
+    # mode should always be quoted because Ansible needs it as a string
+    # and YAML would recognize it as a number when without quotes
+    mode: '755'
+
+- name: Copy app.js from control node to the host
+  ansible.builtin.copy:
+    # src can be specified hard-coded as it is in this repository
+    # local files are relative to the playbooks's directory
+    src: app.js # finds in files/ subdir of the role
+    dest: "{{ app_file }}"
+    # owner and mode should always be specified
+    owner: root
+    # mode should always be quoted because Ansible needs it as a string
+    # and YAML would recognize it as a number when without quotes
+    mode: '644'
+  # notify can reference a handler by names in the `listen` parameter
+  notify: reload_service
+
+- name: Create a service file from a template
+  ansible.builtin.template:
+    # src can be specified hard-coded as it is in this repository
+    # local templates are relative to the playbooks's directory
+    src: app.service.j2 # finds in templates/ subdir of the role
+    dest: "{{ app_service_file }}"
+    # owner and mode should always be specified
+    owner: root
+    # mode should always be quoted because Ansible needs it as a string
+    # and YAML would recognize it as a number when without quotes
+    mode: '644'
+  # notify can reference a handler by its `name` parameter
+  notify: Reload the service
+
+- name: Link the service file to /etc/systemd/system
+  ansible.builtin.file:
+    src: "{{ app_service_file }}"
+    dest: "{{ app_service_link }}"
+    state: link
+  # notify can reference a handler by names in the `listen` parameter
+  notify: reload_service
+
+- name: Enable and start the service
+  ansible.builtin.systemd_service:
+    name: "{{ app_service_name }}"
+    state: started
+    enabled: true

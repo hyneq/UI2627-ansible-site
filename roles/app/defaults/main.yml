@@ -1,0 +1,8 @@
+# the directory for the example app (we choose to put it to /opt, as it has its own structure inside that directory)
+app_directory: /opt/demo_app
+
+# the app port (templated to the service which provides it as env variable to the app)
+app_port: 8080
+
+# the name of the app (used as filename and when manipulating the service, must contain the .service filename extension)
+app_service_name: demo_app.service
