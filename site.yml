@@ -8,3 +8,9 @@
 
 - name: Install demo app
   ansible.builtin.import_playbook: playbooks/l7_app.yml
+
+- name: Install demo app using a role
+  ansible.builtin.import_playbook: playbooks/l10_app_role.yml
+
+- name: Configure users using a third-party role
+  ansible.builtin.import_playbook: playbooks/l11_user.yml
