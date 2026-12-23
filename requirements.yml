@@ -10,4 +10,6 @@ collections:
 
 
 ## Roles requirements
-roles: []
+roles:
+  # No source defined, the command ansible-galaxy will look it up in the official Ansible Galaxy website
+  - name: robertdebock.users

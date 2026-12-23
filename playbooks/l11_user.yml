@@ -1,0 +1,6 @@
+- name: Configure users
+  hosts: servers
+  become: true
+  roles:
+    # using an external role from Ansible Galaxy
+    - robertdebock.users

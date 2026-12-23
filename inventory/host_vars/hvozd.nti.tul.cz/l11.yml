@@ -1,0 +1,6 @@
+# A variable used by role robertdebock.users, see documentation for what structure the role expects
+users:
+  - name: l11_user
+    password: "{{ l11_user_password }}" # defined in vault-encrypted l11_vault.yml
+    authorized_keys: "{{ l11_user_authorized_keys }}" # defined in vault-encrypted l11_vault.yml
+    state: present
