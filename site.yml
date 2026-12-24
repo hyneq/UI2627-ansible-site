@@ -6,11 +6,11 @@
 - name: Install cowsay
   ansible.builtin.import_playbook: playbooks/a7_cowsay.yml
 
-- name: Install demo app
+- name: Lecture 7 - Install demo app
   ansible.builtin.import_playbook: playbooks/l7_app.yml
 
-- name: Install demo app using a role
+- name: Lecture 10 - Use the 'app' role to install a demo app
   ansible.builtin.import_playbook: playbooks/l10_app_role.yml
 
-- name: Configure users using a third-party role
+- name: Lecture 11 - Configure users using a third-party role
   ansible.builtin.import_playbook: playbooks/l11_user.yml

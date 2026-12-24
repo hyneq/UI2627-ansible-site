@@ -1,5 +1,5 @@
-- name: Use the 'app' role to install the app
-  hosts: hvozd.nti.tul.cz
+- name: Lecture 10 - Use the 'app' role to install a demo app
+  hosts: servers
   become: true
   roles:
     - app

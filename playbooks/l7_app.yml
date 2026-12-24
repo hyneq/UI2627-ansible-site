@@ -1,6 +1,6 @@
-- name: Lecture 7 - manage demo app
-  become: true
+- name: Lecture 7 - Install demo app
   hosts: servers
+  become: true
   vars:
 
     # the directory for the example app (we choose to put it to /opt, as it has its own structure inside that directory)

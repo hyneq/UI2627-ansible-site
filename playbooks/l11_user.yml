@@ -1,7 +1,7 @@
-- name: Configure users
+- name: Lecture 11 - Configure users using a third-party role
   hosts: servers
   become: true
   roles:
-    # using an external role from Ansible Galaxy
+    # using a third-party role from Ansible Galaxy
     # for usage, see https://galaxy.ansible.com/ui/standalone/roles/robertdebock/users/documentation/
     - robertdebock.users

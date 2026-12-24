@@ -1,15 +1,17 @@
-- name: Lecture 7 - used and unused
+- name: Lecture 7 - Used and unused variables and lazy evaluation
   hosts: servers
   vars:
     existent: Hello
 
-    # referencing `existent` variable
+    # referencing a variable named `existent`
     used: "{{ existent }}"
 
-    # lazy evaluation: as long as `unused` is not used,
-    # Ansible doesn't care that the referenced variable `nonexistent` is never used
+    # lazy evaluation: as long as the variable named `unused` is not used,
+    # Ansible doesn't care that the referenced variable named `nonexistent` is never used
     unused: "{{ nonexistent }}"
   tasks:
-    - name: Show used variable
+    - name: Show the used variable
       ansible.builtin.debug:
+        # Parameter `var` expects variable name it processes itself, not the final string with the value
+        # so there is no `{{ used }}` syntax
         var: used
