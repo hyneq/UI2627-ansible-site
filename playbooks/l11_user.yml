@@ -3,4 +3,5 @@
   become: true
   roles:
     # using an external role from Ansible Galaxy
+    # for usage, see https://galaxy.ansible.com/ui/standalone/roles/robertdebock/users/documentation/
     - robertdebock.users
